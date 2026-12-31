@@ -3,9 +3,10 @@
 
 /* ---------- Dates and form link: change these if the schedule moves.
    The dates printed in index.html need changing too. ---------- */
-const REGISTRATION_CLOSES = new Date('2026-09-28T23:59:59+05:30');
-const MEET_STARTS         = new Date('2026-09-30T08:30:00+05:30');
-const MEET_DAY_ENDS       = new Date('2026-09-30T23:59:59+05:30');
+// null until a last date is announced, then for example new Date('2027-01-31T23:59:59+05:30')
+const REGISTRATION_CLOSES = null;
+const MEET_STARTS         = new Date('2027-02-17T08:30:00+05:30');
+const MEET_DAY_ENDS       = new Date('2027-02-17T23:59:59+05:30');
 const FORM_URL            = 'https://forms.gle/77mwaNCsiNNCKCFNA';
 
 /* ---------- Event details ---------- */
@@ -247,22 +248,27 @@ $('register-form-link').href = FORM_URL;
 
 /* ---------- Countdown and date-aware messages ---------- */
 {
+  const longDate = (date) => date.toLocaleDateString('en-GB',
+    { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
   const units = { days: 86400, hours: 3600, minutes: 60, seconds: 1 };
 
   function tick() {
     const now = Date.now();
     let left = Math.floor((MEET_STARTS - now) / 1000);
 
-    if (now > REGISTRATION_CLOSES) {
-      $('lead').hidden = true;
-      $('deadline').textContent = 'Online registration closed on 28 September 2026';
-    }
+    // With no announced last date, registration closes when the meet starts.
+    const closed = now > (REGISTRATION_CLOSES || MEET_STARTS);
+    $('lead').hidden = closed;
+    $('deadline').hidden = !closed && !REGISTRATION_CLOSES;
+    $('deadline').textContent = !REGISTRATION_CLOSES ? 'Online registration is closed'
+      : closed ? 'Online registration closed on ' + longDate(REGISTRATION_CLOSES)
+      : 'Last date for online registration: ' + longDate(REGISTRATION_CLOSES);
     if (left <= 0) {
       $('countdown').hidden = true;
       $('status').hidden = false;
       $('status').textContent = now <= MEET_DAY_ENDS
         ? 'The meet is on today'
-        : 'The meet was held on 30 September 2026';
+        : 'The meet was held on ' + longDate(MEET_STARTS);
       if (now <= MEET_DAY_ENDS) setTimeout(tick, 60000);
       return;
     }

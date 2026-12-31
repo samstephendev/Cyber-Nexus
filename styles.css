@@ -213,7 +213,8 @@ h1 span { display: block; white-space: nowrap; }
 #register { background: var(--gold); color: var(--ink); }
 #register .wrap { display: grid; grid-template-columns: 1fr minmax(0, 340px); gap: 44px clamp(32px, 6vw, 90px); align-items: center; }
 #register h2 { font-size: clamp(42px, 7vw, 100px); font-weight: 700; line-height: .95; letter-spacing: -.02em; }
-.lead { font-size: 20px; margin-top: 18px; }
+.lead { font-size: 20px; margin-block: 18px 26px; }
+.lead:has(+ #deadline:not([hidden])) { margin-bottom: 0; }
 #deadline { margin-block: 18px 28px; font-weight: 600; font-size: 20px; line-height: 1.4; }
 #register .lead + #deadline:not([hidden]) { margin-top: 10px; }
 #register .button { margin-bottom: 22px; }
