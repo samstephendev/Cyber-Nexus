@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>CYBER NEXUS '26 | NMSSVN College, Madurai</title>
   <meta name="description" content="CYBER NEXUS '26, a State Level Inter Collegiate Meet organized by the Dept. of Cloud Computing &amp; Cyber Security, NMSSVN College, Madurai. 30th September 2026.">
-  <meta name="theme-color" content="#0b3fa8">
+  <meta name="theme-color" content="#0a0b0e">
   <meta property="og:type" content="website">
   <meta property="og:title" content="CYBER NEXUS '26 | State Level Inter Collegiate Meet">
   <meta property="og:description" content="Eight events at NMSSVN College, Nagamalai, Madurai. 30th September 2026, 8:30 AM onwards.">
@@ -14,7 +14,7 @@
   <link rel="icon" href="assets/college-crest.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700..900&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Saira:wdth,wght@75..125,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -29,7 +29,6 @@
     <symbol id="i-brainwave" viewBox="0 0 48 48"><path d="M17 34c0-5-7-8-7-17a14 14 0 0 1 28 0c0 9-7 12-7 17z"/><path d="M18 40h12M21 45h6M26 11l-6 9h8l-6 9"/></symbol>
     <symbol id="i-web-wizard" viewBox="0 0 48 48"><path d="M4 8h40v32H4z"/><path d="M4 17h40M10 12.5h.1M16 12.5h.1M19 23l-6 6 6 6M29 23l6 6-6 6"/></symbol>
     <symbol id="i-ad-mad" viewBox="0 0 48 48"><path d="M5 19h9L34 8v32L14 29H5z"/><path d="M14 19v10M15 30l3 12h6l-3-9M40 18c3 3 3 9 0 12"/></symbol>
-    <symbol id="lotus" viewBox="-60 -56 120 66"><ellipse cx="0" cy="2" rx="56" ry="7" fill="#0b5a4a"/><g fill="#d9488a"><path d="M0 0C-13-14-11-34 0-46 11-34 13-14 0 0Z" transform="rotate(-74) scale(1.05)"/><path d="M0 0C-13-14-11-34 0-46 11-34 13-14 0 0Z" transform="rotate(74) scale(1.05)"/><path d="M0 0C-13-14-11-34 0-46 11-34 13-14 0 0Z" transform="rotate(-50) scale(1.05)"/><path d="M0 0C-13-14-11-34 0-46 11-34 13-14 0 0Z" transform="rotate(50) scale(1.05)"/></g><g fill="#f47fb3"><path d="M0 0C-13-14-11-34 0-46 11-34 13-14 0 0Z" transform="rotate(-27) scale(1.08)"/><path d="M0 0C-13-14-11-34 0-46 11-34 13-14 0 0Z" transform="rotate(27) scale(1.08)"/></g><path d="M0 0C-13-14-11-34 0-46 11-34 13-14 0 0Z" fill="#ffc1db" transform="scale(1.12)"/></symbol>
   </svg>
 
   <a class="skip" href="#events">Skip to events</a>
@@ -52,63 +51,20 @@
 
   <main>
     <section id="home" class="hero" aria-labelledby="hero-title">
-      <nav class="flags" aria-label="Events at a glance">
-        <svg class="string" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 200 100 0"/></svg>
-        <a href="#event-pixel-forge" class="flag" data-tone="blue" aria-label="Pixel Forge" title="Pixel Forge"><svg class="icon" aria-hidden="true"><use href="#i-pixel-forge"/></svg></a>
-        <a href="#event-debug-dash" class="flag" data-tone="yellow" aria-label="Debug Dash" title="Debug Dash"><svg class="icon" aria-hidden="true"><use href="#i-debug-dash"/></svg></a>
-        <a href="#event-gaming-knight" class="flag" data-tone="pink" aria-label="Gaming Knight" title="Gaming Knight"><svg class="icon" aria-hidden="true"><use href="#i-gaming-knight"/></svg></a>
-        <a href="#event-your-stage" class="flag" data-tone="sky" aria-label="Your Stage, Your Rules" title="Your Stage, Your Rules"><svg class="icon" aria-hidden="true"><use href="#i-your-stage"/></svg></a>
-        <a href="#event-papershere" class="flag" data-tone="yellow" aria-label="Papershere" title="Papershere"><svg class="icon" aria-hidden="true"><use href="#i-papershere"/></svg></a>
-        <a href="#event-brainwave" class="flag" data-tone="pink" aria-label="Brainwave Quiz" title="Brainwave Quiz"><svg class="icon" aria-hidden="true"><use href="#i-brainwave"/></svg></a>
-        <a href="#event-web-wizard" class="flag" data-tone="blue" aria-label="Web Wizard" title="Web Wizard"><svg class="icon" aria-hidden="true"><use href="#i-web-wizard"/></svg></a>
-        <a href="#event-ad-mad" class="flag" data-tone="sky" aria-label="AD MAD" title="AD MAD"><svg class="icon" aria-hidden="true"><use href="#i-ad-mad"/></svg></a>
-      </nav>
-
+      <!-- Eight circuit traces leave the department emblem, one for each event -->
+      <div class="emblem">
+        <svg class="traces" viewBox="-900 -400 1800 800" aria-hidden="true"><g class="wire"><g id="wire"><path d="M-150-120L-230-200H-420L-470-250H-760"/><path d="M-190-60H-250L-350-160H-860"/><path d="M-200 10H-282"/><path d="M-180 90L-250 160H-520L-560 200H-800"/><path d="M150-120L220-190H330L400-260H620"/><path d="M195-30H300L350-80H640"/><path d="M190 60H320L380 120H650"/><path d="M120 160L200 240H420L470 290H680"/></g></g><g class="pulse"><path pathLength="100" d="M-150-120L-230-200H-420L-470-250H-760"/><path pathLength="100" d="M-190-60H-250L-350-160H-860"/><path pathLength="100" d="M-200 10H-282"/><path pathLength="100" d="M-180 90L-250 160H-520L-560 200H-800"/><path pathLength="100" d="M150-120L220-190H330L400-260H620"/><path pathLength="100" d="M195-30H300L350-80H640"/><path pathLength="100" d="M190 60H320L380 120H650"/><path pathLength="100" d="M120 160L200 240H420L470 290H680"/></g><g class="node"><circle cx="-760" cy="-250" r="5"/><circle cx="-860" cy="-160" r="5"/><circle cx="-287" cy="10" r="5"/><circle cx="-800" cy="200" r="5"/><circle cx="620" cy="-260" r="5"/><circle cx="640" cy="-80" r="5"/><circle cx="650" cy="120" r="5"/><circle cx="680" cy="290" r="5"/></g></svg>
+        <img src="assets/dept-emblem-large.webp" srcset="assets/dept-emblem.webp 560w, assets/dept-emblem-large.webp 1040w" sizes="(max-width: 900px) 330px, 46vw" alt="Cyber Nexus emblem, Department of Cloud Computing and Cyber Security" width="1040" height="975" fetchpriority="high">
+      </div>
       <div class="hero-copy">
         <p class="college">Nadar Mahajana Sangam S. Vellaichamy Nadar College</p>
         <p class="dept">Department of Cloud Computing &amp; Cyber Security presents</p>
-        <h1 id="hero-title">Cyber Nexus <span>'26</span></h1>
+        <h1 id="hero-title">Cyber <span>Nexus '26</span></h1>
         <p class="subtitle">State Level Inter Collegiate Meet</p>
         <div class="actions">
           <a class="button big" href="#register">Register now</a>
-          <a class="button big ghost" href="#events">See the 8 events</a>
+          <a class="button big ghost" href="#events">View events</a>
         </div>
-      </div>
-
-      <!-- The college crest's own scene: lamp, hills and lotus pond -->
-      <div class="scene" aria-hidden="true">
-        <svg class="land" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice">
-          <defs>
-            <linearGradient id="g-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98d4e"/><stop offset="1" stop-color="#a85f2f"/></linearGradient>
-            <linearGradient id="g-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcf7"/><stop offset="1" stop-color="#1c6fc9"/></linearGradient>
-            <radialGradient id="g-glow"><stop offset="0" stop-color="#fff2b3" stop-opacity=".95"/><stop offset="1" stop-color="#fff2b3" stop-opacity="0"/></radialGradient>
-          </defs>
-          <path d="M0 230C120 190 210 130 330 150S560 240 690 190 900 110 1040 160 1290 210 1400 140 1540 150 1600 170V420H0Z" fill="#7dbdf0"/>
-          <ellipse cx="800" cy="140" rx="270" ry="125" fill="url(#g-glow)"/>
-          <g class="hill-left"><path d="M-20 320C120 300 250 215 350 135 390 103 425 100 462 130 560 210 660 290 830 320Z" fill="url(#g-hill)"/>
-          <path d="M-20 320C120 300 250 215 350 135 376 114 398 106 420 108 400 170 440 200 410 240 390 270 430 300 420 320Z" fill="#7f4524" opacity=".62"/></g>
-          <g class="hill-right"><path d="M770 320C940 290 1040 210 1130 122 1170 88 1210 86 1250 120 1350 210 1470 290 1620 312V320Z" fill="url(#g-hill)"/>
-          <path d="M770 320C940 290 1040 210 1130 122 1155 101 1180 92 1204 94 1180 150 1226 190 1194 236 1176 268 1214 296 1204 320Z" fill="#7f4524" opacity=".62"/></g>
-          <path d="M0 304C200 286 380 314 600 304S1000 292 1200 304 1480 294 1600 300V340H0Z" fill="#0f7a52"/>
-          <path d="M0 322H1600V420H0Z" fill="url(#g-water)"/>
-          <g fill="#fff" opacity=".55"><path d="M90 352h170l-20 4H110zM420 384h210l-26 4H446zM980 350h150l-18 4H998zM1240 390h230l-26 4H1266zM690 344h220l-30 5H720zM720 366h160l-24 5H744z"/></g>
-          <use href="#lotus" x="300" y="326" width="130" height="72"/><use href="#lotus" x="530" y="346" width="100" height="55"/>
-          <use href="#lotus" x="1000" y="340" width="120" height="66"/><use href="#lotus" x="1190" y="326" width="92" height="51"/>
-          <use href="#lotus" x="90" y="350" width="106" height="58"/><use href="#lotus" x="1400" y="344" width="120" height="66"/>
-        </svg>
-        <svg class="lamp" viewBox="0 0 240 400">
-          <defs><linearGradient id="g-gold"><stop offset="0" stop-color="#a8690a"/><stop offset=".45" stop-color="#f5bf1d"/><stop offset=".75" stop-color="#ffe98a"/><stop offset="1" stop-color="#d99a10"/></linearGradient></defs>
-          <ellipse cx="120" cy="386" rx="92" ry="11" fill="#0d4c8e" opacity=".5"/>
-          <g fill="url(#g-gold)">
-            <path d="M120 22c7 12 12 17 7 28 8 5 8 13 2 18l5 44h-28l5-44c-6-5-6-13 2-18-5-11 0-16 7-28z"/>
-            <path d="M30 108c30 10 150 10 180 0 0 26-34 48-74 50h-32c-40-2-74-24-74-50z"/>
-            <path d="M104 156h32l-6 22c14 5 14 17 2 22l-3 62c16 6 16 20 3 26l3 26h-30l3-26c-13-6-13-20 3-26l-3-62c-12-5-12-17 2-22z"/>
-            <path d="M96 312h48c4 18 24 30 46 38v14H50v-14c22-8 42-20 46-38z"/><path d="M40 362h160l8 20H32z"/>
-          </g>
-          <ellipse cx="120" cy="108" rx="90" ry="9" fill="#8f5706"/>
-          <path d="M50 350h140M104 200h32M102 262h36" stroke="#8f5706" stroke-width="2.5" fill="none"/>
-          <g class="flames"><g transform="translate(38 108) scale(1.15)"><path d="M0 0C-11-6-9-19 0-34 9-19 11-6 0 0Z" fill="#ff8a1f"/><path d="M0-2C-6-6-5-13 0-22 5-13 6-6 0-2Z" fill="#fff3b0"/></g><g transform="translate(78 113) scale(1.3)"><path d="M0 0C-11-6-9-19 0-34 9-19 11-6 0 0Z" fill="#ff8a1f"/><path d="M0-2C-6-6-5-13 0-22 5-13 6-6 0-2Z" fill="#fff3b0"/></g><g transform="translate(162 113) scale(1.3)"><path d="M0 0C-11-6-9-19 0-34 9-19 11-6 0 0Z" fill="#ff8a1f"/><path d="M0-2C-6-6-5-13 0-22 5-13 6-6 0-2Z" fill="#fff3b0"/></g><g transform="translate(202 108) scale(1.15)"><path d="M0 0C-11-6-9-19 0-34 9-19 11-6 0 0Z" fill="#ff8a1f"/><path d="M0-2C-6-6-5-13 0-22 5-13 6-6 0-2Z" fill="#fff3b0"/></g></g>
-        </svg>
       </div>
     </section>
 
@@ -129,57 +85,65 @@
     <section id="events" class="band">
       <div class="wrap">
         <div class="head">
-          <h2>Pick your event</h2>
-          <p>All events run simultaneously, so each participant can enter only one. Tap an event for its full details and rules.</p>
+          <h2>Events</h2>
+          <p>All events run simultaneously, so each participant can enter only one. Open an event for its full details and rules.</p>
         </div>
-        <ul class="tiles">
-        <li><a href="#event-pixel-forge" class="tile" data-tone="blue">
+        <ul class="events">
+        <li><a href="#event-pixel-forge" class="tile">
           <svg class="icon" aria-hidden="true"><use href="#i-pixel-forge"/></svg>
           <h3>Pixel Forge</h3>
           <p>Design &amp; Creative</p>
-          <span class="tile-foot">Rules</span>
+          <span class="size"></span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
         </a></li>
-        <li><a href="#event-debug-dash" class="tile" data-tone="yellow">
+        <li><a href="#event-debug-dash" class="tile">
           <svg class="icon" aria-hidden="true"><use href="#i-debug-dash"/></svg>
           <h3>Debug Dash</h3>
           <p>Debugging in C++</p>
-          <span class="tile-foot">Rules</span>
+          <span class="size"></span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
         </a></li>
-        <li><a href="#event-gaming-knight" class="tile" data-tone="pink">
+        <li><a href="#event-gaming-knight" class="tile">
           <svg class="icon" aria-hidden="true"><use href="#i-gaming-knight"/></svg>
           <h3>Gaming Knight</h3>
           <p>Free Fire</p>
-          <span class="tile-foot">Team of 4 · Rules</span>
+          <span class="size">Team of 4</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
         </a></li>
-        <li><a href="#event-your-stage" class="tile" data-tone="sky">
+        <li><a href="#event-your-stage" class="tile">
           <svg class="icon" aria-hidden="true"><use href="#i-your-stage"/></svg>
           <h3>Your Stage, Your Rules</h3>
           <p>As You Like It</p>
-          <span class="tile-foot">Team of 6 · Rules</span>
+          <span class="size">Team of 6</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
         </a></li>
-        <li><a href="#event-papershere" class="tile" data-tone="pink">
+        <li><a href="#event-papershere" class="tile">
           <svg class="icon" aria-hidden="true"><use href="#i-papershere"/></svg>
           <h3>Papershere</h3>
           <p>Paper Presentation</p>
-          <span class="tile-foot">Team of 1–2 · Rules</span>
+          <span class="size">Team of 1–2</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
         </a></li>
-        <li><a href="#event-brainwave" class="tile" data-tone="sky">
+        <li><a href="#event-brainwave" class="tile">
           <svg class="icon" aria-hidden="true"><use href="#i-brainwave"/></svg>
           <h3>Brainwave Quiz</h3>
           <p>Brain Blast – Technical Quiz</p>
-          <span class="tile-foot">Rules</span>
+          <span class="size"></span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
         </a></li>
-        <li><a href="#event-web-wizard" class="tile" data-tone="blue">
+        <li><a href="#event-web-wizard" class="tile">
           <svg class="icon" aria-hidden="true"><use href="#i-web-wizard"/></svg>
           <h3>Web Wizard</h3>
           <p>Web Designing</p>
-          <span class="tile-foot">Individual · Rules</span>
+          <span class="size">Individual</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
         </a></li>
-        <li><a href="#event-ad-mad" class="tile" data-tone="yellow">
+        <li><a href="#event-ad-mad" class="tile">
           <svg class="icon" aria-hidden="true"><use href="#i-ad-mad"/></svg>
           <h3>AD MAD</h3>
           <p>Digital Marketing</p>
-          <span class="tile-foot">Team of 4 · Rules</span>
+          <span class="size">Team of 4</span>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
         </a></li>
         </ul>
       </div>
@@ -302,6 +266,7 @@
           <p><b>&#8377;150</b> registration fee per participant. Payable at venue / as instructed in form.</p>
         </div>
         <figure>
+          <svg class="traces" viewBox="-900 -400 1800 800" aria-hidden="true"><use href="#wire"/></svg>
           <img src="assets/qr.jpeg" alt="QR code that opens the registration form" width="1024" height="1024" loading="lazy">
           <figcaption>Scan to register</figcaption>
         </figure>

@@ -332,12 +332,10 @@ $('register-form-link').href = FORM_URL;
 
   function show(key) {
     const data = EVENT_DATA[key];
-    const tile = document.querySelector(`.tile[href="#event-${key}"]`);
     const at = keys.indexOf(key);
     const previous = keys[(at + keys.length - 1) % keys.length];
     const next = keys[(at + 1) % keys.length];
 
-    dialog.dataset.tone = tile.dataset.tone;
     $('dialog-icon').setAttribute('href', '#i-' + key);
     $('dialog-title').textContent = data.name;
     $('dialog-tag').textContent = data.tag;
