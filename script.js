@@ -1,243 +1,16 @@
-/* ============================================================
-   CYBER NEXUS '26 — script.js
-   Vanilla JS: Matrix Rain · Countdown · Scroll Reveal ·
-   Active Nav · Hamburger · Event Modal
-   ============================================================ */
-
+/* CYBER NEXUS '26: countdown, menu, event details. No libraries. */
 'use strict';
 
-/* ============================================================
-   1. MATRIX RAIN CANVAS
-   ============================================================ */
-(function initMatrix() {
-  const canvas = document.getElementById('matrix-canvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
+/* ---------- Dates and form link: change these if the schedule moves.
+   The dates printed in index.html need changing too. ---------- */
+const REGISTRATION_CLOSES = new Date('2026-09-28T23:59:59+05:30');
+const MEET_STARTS         = new Date('2026-09-30T08:30:00+05:30');
+const MEET_DAY_ENDS       = new Date('2026-09-30T23:59:59+05:30');
+const FORM_URL            = 'https://forms.gle/77mwaNCsiNNCKCFNA';
 
-  const CHARS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789ABCDEF<>[]{}();';
-  const FONT_SIZE = 14;
-  let columns, drops;
-
-  function resize() {
-    canvas.width  = window.innerWidth;
-    canvas.height = window.innerHeight;
-    columns = Math.floor(canvas.width / FONT_SIZE);
-    drops   = Array.from({ length: columns }, () => Math.random() * -100);
-  }
-
-  function draw() {
-    ctx.fillStyle = 'rgba(5, 10, 19, 0.05)';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    ctx.font = `${FONT_SIZE}px "Share Tech Mono", monospace`;
-
-    for (let i = 0; i < drops.length; i++) {
-      // Alternate between cyan and green tones
-      const isGreen = i % 3 === 0;
-      ctx.fillStyle = isGreen ? '#00ff88' : '#00f5ff';
-
-      const char = CHARS[Math.floor(Math.random() * CHARS.length)];
-      ctx.fillText(char, i * FONT_SIZE, drops[i] * FONT_SIZE);
-
-      if (drops[i] * FONT_SIZE > canvas.height && Math.random() > 0.975) {
-        drops[i] = 0;
-      }
-      drops[i] += 0.5;
-    }
-  }
-
-  resize();
-  window.addEventListener('resize', resize);
-
-  // Run at ~30 fps to keep CPU usage low
-  let last = 0;
-  function loop(ts) {
-    if (ts - last > 33) { draw(); last = ts; }
-    requestAnimationFrame(loop);
-  }
-  requestAnimationFrame(loop);
-})();
-
-
-/* ============================================================
-   2. COUNTDOWN TIMER — 30 Sept 2026, 08:30 AM
-   ============================================================ */
-(function initCountdown() {
-  const TARGET = new Date('2026-09-30T08:30:00').getTime();
-
-  const elDays    = document.getElementById('cd-days');
-  const elHours   = document.getElementById('cd-hours');
-  const elMinutes = document.getElementById('cd-minutes');
-  const elSeconds = document.getElementById('cd-seconds');
-
-  if (!elDays) return;
-
-  function pad(n) { return String(n).padStart(2, '0'); }
-
-  function tick() {
-    const now  = Date.now();
-    const diff = TARGET - now;
-
-    if (diff <= 0) {
-      elDays.textContent    = '00';
-      elHours.textContent   = '00';
-      elMinutes.textContent = '00';
-      elSeconds.textContent = '00';
-      // Replace wrapper text with "Event is LIVE!"
-      const wrapper = elDays.closest('.countdown-wrapper');
-      if (wrapper) {
-        wrapper.innerHTML =
-          '<p style="font-family:var(--font-orbit);font-size:1.5rem;color:var(--green);' +
-          'text-shadow:var(--glow-green);letter-spacing:0.12em;">🚀 EVENT IS LIVE!</p>';
-      }
-      return;
-    }
-
-    const totalSecs = Math.floor(diff / 1000);
-    const d = Math.floor(totalSecs / 86400);
-    const h = Math.floor((totalSecs % 86400) / 3600);
-    const m = Math.floor((totalSecs % 3600)  / 60);
-    const s = totalSecs % 60;
-
-    elDays.textContent    = pad(d);
-    elHours.textContent   = pad(h);
-    elMinutes.textContent = pad(m);
-    elSeconds.textContent = pad(s);
-
-    setTimeout(tick, 1000);
-  }
-
-  tick();
-})();
-
-
-/* ============================================================
-   3. STICKY NAVBAR — scroll shadow
-   ============================================================ */
-(function initNavScroll() {
-  const navbar = document.getElementById('navbar');
-  if (!navbar) return;
-
-  function onScroll() {
-    navbar.classList.toggle('scrolled', window.scrollY > 40);
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-})();
-
-
-/* ============================================================
-   4. HAMBURGER MENU
-   ============================================================ */
-(function initHamburger() {
-  const btn  = document.getElementById('hamburger');
-  const menu = document.getElementById('nav-menu');
-  if (!btn || !menu) return;
-
-  function close() {
-    btn.classList.remove('open');
-    menu.classList.remove('open');
-    btn.setAttribute('aria-expanded', 'false');
-  }
-
-  btn.addEventListener('click', () => {
-    const isOpen = menu.classList.toggle('open');
-    btn.classList.toggle('open', isOpen);
-    btn.setAttribute('aria-expanded', String(isOpen));
-  });
-
-  // Close when a nav link is clicked
-  menu.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', close);
-  });
-
-  // Close on outside click
-  document.addEventListener('click', (e) => {
-    if (!btn.contains(e.target) && !menu.contains(e.target)) close();
-  });
-
-  // Close on Escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') close();
-  });
-})();
-
-
-/* ============================================================
-   5. ACTIVE NAV LINK ON SCROLL (IntersectionObserver)
-   ============================================================ */
-(function initActiveNav() {
-  const sections = document.querySelectorAll('section[id], .hero[id]');
-  const navLinks = document.querySelectorAll('.nav-link[data-section]');
-  if (!sections.length || !navLinks.length) return;
-
-  const NAV_H = parseInt(
-    getComputedStyle(document.documentElement).getPropertyValue('--nav-height') || '64',
-    10
-  );
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navLinks.forEach((l) => l.classList.remove('active'));
-          const active = document.querySelector(
-            `.nav-link[data-section="${entry.target.id}"]`
-          );
-          if (active) active.classList.add('active');
-        }
-      });
-    },
-    {
-      rootMargin: `-${NAV_H}px 0px -55% 0px`,
-      threshold: 0,
-    }
-  );
-
-  sections.forEach((s) => observer.observe(s));
-})();
-
-
-/* ============================================================
-   6. SCROLL REVEAL ANIMATION
-   ============================================================ */
-(function initReveal() {
-  const els = document.querySelectorAll('.reveal');
-  if (!els.length) return;
-
-  // Stagger children within the same parent slightly
-  els.forEach((el, i) => {
-    if (!el.style.transitionDelay) {
-      const siblings = Array.from(el.parentElement.querySelectorAll('.reveal'));
-      const idx = siblings.indexOf(el);
-      if (idx > 0) {
-        el.style.transitionDelay = `${idx * 0.08}s`;
-      }
-    }
-  });
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target); // animate once
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
-
-  els.forEach((el) => observer.observe(el));
-})();
-
-
-/* ============================================================
-   7. EVENT MODAL — data & open/close logic
-   ============================================================ */
+/* ---------- Event details ---------- */
 const EVENT_DATA = {
   'pixel-forge': {
-    icon: '🎨',
     name: 'Pixel Forge',
     tag:  'Design & Creative',
     content: `
@@ -259,7 +32,6 @@ const EVENT_DATA = {
   },
 
   'debug-dash': {
-    icon: '🐛',
     name: 'Debug Dash',
     tag:  'Debugging in C++',
     content: `
@@ -288,7 +60,6 @@ const EVENT_DATA = {
   },
 
   'gaming-knight': {
-    icon: '♞',
     name: 'Gaming Knight',
     tag:  'Free Fire — Clash Squad',
     content: `
@@ -307,17 +78,16 @@ const EVENT_DATA = {
         <li>No roof access during gameplay.</li>
         <li>Gloo walls <strong>cannot</strong> be broken.</li>
       </ul>
-      <h3>Conduct & Rules</h3>
+      <h3>Conduct &amp; Rules</h3>
       <ul>
         <li>Any misbehaviour by a team member will result in the <strong>entire team's disqualification</strong>.</li>
         <li>Judges' decision is final.</li>
       </ul>
-      <span class="special-badge">🏆 Special Prize: ₹2,000 — First Prize</span>
+      <span class="special-badge">Special Prize: ₹2,000 — First Prize</span>
     `,
   },
 
   'your-stage': {
-    icon: '🎭',
     name: 'Your Stage, Your Rules',
     tag:  'As You Like It — Shakespeare',
     content: `
@@ -347,7 +117,6 @@ const EVENT_DATA = {
   },
 
   'papershere': {
-    icon: '📄',
     name: 'Papershere',
     tag:  'Techtalk — Paper Presentation',
     content: `
@@ -360,7 +129,7 @@ const EVENT_DATA = {
       <ul>
         <li>Submit an <strong>original paper</strong> related to the given topic.</li>
         <li>Presentation time: <strong>10 minutes</strong></li>
-        <li>Q&A session: <strong>2–5 minutes</strong></li>
+        <li>Q&amp;A session: <strong>2–5 minutes</strong></li>
         <li>PPT or PDF presentation is <strong>mandatory</strong>.</li>
       </ul>
       <h3>Eligible Topics</h3>
@@ -377,7 +146,7 @@ const EVENT_DATA = {
       <h3>Rules</h3>
       <ul>
         <li>Paper must be original; plagiarism will lead to disqualification.</li>
-        <li>Judges will evaluate content, clarity, depth, and Q&A responses.</li>
+        <li>Judges will evaluate content, clarity, depth, and Q&amp;A responses.</li>
         <li>Judges' decision is final.</li>
       </ul>
       <p class="modal-note">Bring your presentation file on a USB drive as backup. Report to the event venue 15 minutes before your slot.</p>
@@ -385,7 +154,6 @@ const EVENT_DATA = {
   },
 
   'brainwave': {
-    icon: '🧠',
     name: 'Brainwave Quiz',
     tag:  'Brain Blast — Technical Quiz',
     content: `
@@ -411,7 +179,6 @@ const EVENT_DATA = {
   },
 
   'web-wizard': {
-    icon: '🧙',
     name: 'Web Wizard',
     tag:  'Web Designing — Individual',
     content: `
@@ -445,7 +212,6 @@ const EVENT_DATA = {
   },
 
   'ad-mad': {
-    icon: '📢',
     name: 'AD MAD',
     tag:  'Digital Marketing',
     content: `
@@ -474,137 +240,136 @@ const EVENT_DATA = {
   },
 };
 
-(function initModal() {
-  const overlay    = document.getElementById('event-modal');
-  const closeBtn   = document.getElementById('modal-close');
-  const modalIcon  = document.getElementById('modal-icon');
-  const modalTitle = document.getElementById('modal-title');
-  const modalTag   = document.getElementById('modal-tag');
-  const modalBody  = document.getElementById('modal-body');
+const $ = (id) => document.getElementById(id);
 
-  if (!overlay) return;
+/* ---------- Registration link ---------- */
+$('register-form-link').href = FORM_URL;
 
-  let lastFocused = null;
+/* ---------- Countdown and date-aware messages ---------- */
+{
+  const units = { days: 86400, hours: 3600, minutes: 60, seconds: 1 };
 
-  function openModal(eventKey) {
-    const data = EVENT_DATA[eventKey];
-    if (!data) return;
+  function tick() {
+    const now = Date.now();
+    let left = Math.floor((MEET_STARTS - now) / 1000);
 
-    lastFocused = document.activeElement;
-
-    modalIcon.textContent  = data.icon;
-    modalTitle.textContent = data.name;
-    modalTag.textContent   = data.tag;
-    modalBody.innerHTML    = data.content;
-
-    overlay.removeAttribute('hidden');
-    document.body.style.overflow = 'hidden';
-
-    // Focus the close button for keyboard users
-    requestAnimationFrame(() => closeBtn.focus());
-  }
-
-  function closeModal() {
-    overlay.setAttribute('hidden', '');
-    document.body.style.overflow = '';
-    if (lastFocused) lastFocused.focus();
-    lastFocused = null;
-  }
-
-  // Open on card click / Enter / Space
-  document.querySelectorAll('.event-card[data-event]').forEach((card) => {
-    card.addEventListener('click', () => openModal(card.dataset.event));
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openModal(card.dataset.event);
-      }
-    });
-  });
-
-  // Close button
-  closeBtn.addEventListener('click', closeModal);
-
-  // Click outside modal box
-  overlay.addEventListener('click', (e) => {
-    if (e.target === overlay) closeModal();
-  });
-
-  // Escape key
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !overlay.hasAttribute('hidden')) closeModal();
-  });
-
-  // Trap focus inside modal
-  overlay.addEventListener('keydown', (e) => {
-    if (e.key !== 'Tab') return;
-    const focusable = overlay.querySelectorAll(
-      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-    );
-    const first = focusable[0];
-    const last  = focusable[focusable.length - 1];
-
-    if (e.shiftKey) {
-      if (document.activeElement === first) { e.preventDefault(); last.focus(); }
-    } else {
-      if (document.activeElement === last)  { e.preventDefault(); first.focus(); }
+    if (now > REGISTRATION_CLOSES) {
+      $('lead').hidden = true;
+      $('deadline').textContent = 'Online registration closed on 28 September 2026';
     }
-  });
-})();
-
-
-/* ============================================================
-   8. SMOOTH SCROLL POLYFILL (for older Safari / WebView)
-      Handles anchor links not covered by CSS scroll-behavior
-   ============================================================ */
-(function initSmoothScroll() {
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href').slice(1);
-      if (!targetId) return;
-      const target = document.getElementById(targetId);
-      if (!target) return;
-
-      // Let CSS scroll-behavior handle it; only intervene if unsupported
-      if (!('scrollBehavior' in document.documentElement.style)) {
-        e.preventDefault();
-        const navH = parseInt(
-          getComputedStyle(document.documentElement).getPropertyValue('--nav-height') || '64',
-          10
-        );
-        const top = target.getBoundingClientRect().top + window.scrollY - navH;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
-    });
-  });
-})();
-
-
-/* ============================================================
-   9. REGISTER LINK — easy swap helper
-      Change the href below (or in index.html) to the real
-      Google Form URL when ready.
-   ============================================================ */
-(function patchRegisterLink() {
-  const FORM_URL = 'https://forms.gle/77mwaNCsiNNCKCFNA'; // ← swap this
-  const link = document.getElementById('register-form-link');
-  if (link && link.getAttribute('href') === '#register-link') {
-    link.setAttribute('href', FORM_URL);
+    if (left <= 0) {
+      $('countdown').hidden = true;
+      $('status').hidden = false;
+      $('status').textContent = now <= MEET_DAY_ENDS
+        ? 'The meet is on today'
+        : 'The meet was held on 30 September 2026';
+      if (now <= MEET_DAY_ENDS) setTimeout(tick, 60000);
+      return;
+    }
+    for (const [name, size] of Object.entries(units)) {
+      $('cd-' + name).textContent = String(Math.floor(left / size)).padStart(2, '0');
+      left %= size;
+    }
+    setTimeout(tick, 1000 - (now % 1000));
   }
-})();
+  tick();
+}
 
-
-/* ============================================================
-   10. GLITCH TITLE — periodic extra burst on hover
-   ============================================================ */
-(function initGlitchHover() {
-  const title = document.querySelector('.glitch-title');
-  if (!title) return;
-
-  title.addEventListener('mouseenter', () => {
-    title.style.animationDuration = '0.5s';
+/* ---------- Mobile menu ---------- */
+{
+  const button = $('menu-button');
+  const menu = $('menu');
+  const setOpen = (open) => {
+    menu.classList.toggle('open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  button.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.nav')) setOpen(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) { setOpen(false); button.focus(); }
   });
-  title.addEventListener('mouseleave', () => {
-    title.style.animationDuration = '4s';
+}
+
+/* ---------- Highlight the current section; phone register bar ---------- */
+{
+  const links = [...document.querySelectorAll('#menu a')];
+  const spy = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      for (const link of links) {
+        if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+    }
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('main > section[id]').forEach((s) => spy.observe(s));
+
+  // The bar steps aside while the hero or the register section is on screen.
+  const onScreen = new Set();
+  const barSpy = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) onScreen.add(entry.target);
+      else onScreen.delete(entry.target);
+    }
+    $('phone-bar').classList.toggle('show', onScreen.size === 0);
   });
-})();
+  [$('home'), $('register'), document.querySelector('footer')].forEach((s) => barSpy.observe(s));
+}
+
+/* ---------- Event details dialog ----------
+   Each event has its own address (#event-debug-dash), so it can be shared
+   and the phone's Back button closes it. */
+{
+  const dialog = $('event-dialog');
+  const keys = Object.keys(EVENT_DATA);
+  const keyFromHash = () => {
+    const key = location.hash.replace('#event-', '');
+    return location.hash.startsWith('#event-') && keys.includes(key) ? key : null;
+  };
+  let openedHere = false;
+
+  function show(key) {
+    const data = EVENT_DATA[key];
+    const tile = document.querySelector(`.tile[href="#event-${key}"]`);
+    const at = keys.indexOf(key);
+    const previous = keys[(at + keys.length - 1) % keys.length];
+    const next = keys[(at + 1) % keys.length];
+
+    dialog.dataset.tone = tile.dataset.tone;
+    $('dialog-icon').setAttribute('href', '#i-' + key);
+    $('dialog-title').textContent = data.name;
+    $('dialog-tag').textContent = data.tag;
+    $('dialog-body').innerHTML = data.content;
+    $('dialog-previous').textContent = EVENT_DATA[previous].name;
+    $('dialog-previous').dataset.go = previous;
+    $('dialog-next').textContent = EVENT_DATA[next].name;
+    $('dialog-next').dataset.go = next;
+    if (!dialog.open) dialog.showModal();
+    $('dialog-scroll').scrollTop = 0;
+  }
+
+  function sync() {
+    const key = keyFromHash();
+    if (key) show(key);
+    else { openedHere = false; if (dialog.open) dialog.close(); }
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('a[href^="#event-"]')) openedHere = true;
+    const go = e.target.closest('[data-go]');
+    if (go) location.replace('#event-' + go.dataset.go);
+  });
+  window.addEventListener('hashchange', sync);
+
+  dialog.addEventListener('close', () => {
+    if (!keyFromHash()) return;
+    if (openedHere) history.back();
+    else history.replaceState(null, '', location.pathname + location.search);
+    openedHere = false;
+  });
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  $('dialog-close').addEventListener('click', () => dialog.close());
+  sync();
+}

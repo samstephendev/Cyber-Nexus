@@ -1,469 +1,345 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="CYBER NEXUS '26 — State Level Inter Collegiate Meet organized by Dept. of Cloud Computing & Cyber Security, NMSSVN College, Madurai. 30th September 2026." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>CYBER NEXUS '26 | NMSSVN College, Madurai</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+  <meta name="description" content="CYBER NEXUS '26, a State Level Inter Collegiate Meet organized by the Dept. of Cloud Computing &amp; Cyber Security, NMSSVN College, Madurai. 30th September 2026.">
+  <meta name="theme-color" content="#0b3fa8">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CYBER NEXUS '26 | State Level Inter Collegiate Meet">
+  <meta property="og:description" content="Eight events at NMSSVN College, Nagamalai, Madurai. 30th September 2026, 8:30 AM onwards.">
+  <meta property="og:image" content="https://samstephendev.github.io/Cyber-Nexus/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/college-crest.webp" type="image/webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@700..900&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- ========== MATRIX CANVAS BACKGROUND ========== -->
-  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+  <!-- Shared drawings -->
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <symbol id="i-pixel-forge" viewBox="0 0 48 48"><path d="M6 42l3-12L31 8l9 9-22 22z"/><path d="M26 13l9 9M9 30l9 9"/><path d="M34 36h8M38 32v8M8 8h7v7H8z"/></symbol>
+    <symbol id="i-debug-dash" viewBox="0 0 48 48"><path d="M14 22a10 10 0 0 1 20 0v8a10 10 0 0 1-20 0z"/><path d="M17 14a7 7 0 0 1 14 0M24 20v20M14 24H5M14 32l-8 5M15 17L7 11M34 24h9M34 32l8 5M33 17l8-6M19 8l-3-4M29 8l3-4"/></symbol>
+    <symbol id="i-gaming-knight" viewBox="0 0 48 48"><path d="M12 38c0-9 8-11 9-18l-7 5-6-5 9-12 4-1V3l6 4c8 2 12 10 11 19l-2 12z"/><path d="M9 44h30M21 14h.1"/></symbol>
+    <symbol id="i-your-stage" viewBox="0 0 48 48"><path d="M7 9c11 4 23 4 34 0v14c0 10-7 17-17 20C14 40 7 33 7 23z"/><path d="M14 20c2-3 6-3 8 0M26 20c2-3 6-3 8 0M15 28c4 8 14 8 18 0z"/></symbol>
+    <symbol id="i-papershere" viewBox="0 0 48 48"><path d="M10 4h19l9 9v31H10z"/><path d="M29 4v9h9M17 22h14M17 29h14M17 36h8"/></symbol>
+    <symbol id="i-brainwave" viewBox="0 0 48 48"><path d="M17 34c0-5-7-8-7-17a14 14 0 0 1 28 0c0 9-7 12-7 17z"/><path d="M18 40h12M21 45h6M26 11l-6 9h8l-6 9"/></symbol>
+    <symbol id="i-web-wizard" viewBox="0 0 48 48"><path d="M4 8h40v32H4z"/><path d="M4 17h40M10 12.5h.1M16 12.5h.1M19 23l-6 6 6 6M29 23l6 6-6 6"/></symbol>
+    <symbol id="i-ad-mad" viewBox="0 0 48 48"><path d="M5 19h9L34 8v32L14 29H5z"/><path d="M14 19v10M15 30l3 12h6l-3-9M40 18c3 3 3 9 0 12"/></symbol>
+    <symbol id="lotus" viewBox="-60 -56 120 66"><ellipse cx="0" cy="2" rx="56" ry="7" fill="#0b5a4a"/><g fill="#d9488a"><path d="M0 0C-13-14-11-34 0-46 11-34 13-14 0 0Z" transform="rotate(-74) scale(1.05)"/><path d="M0 0C-13-14-11-34 0-46 11-34 13-14 0 0Z" transform="rotate(74) scale(1.05)"/><path d="M0 0C-13-14-11-34 0-46 11-34 13-14 0 0Z" transform="rotate(-50) scale(1.05)"/><path d="M0 0C-13-14-11-34 0-46 11-34 13-14 0 0Z" transform="rotate(50) scale(1.05)"/></g><g fill="#f47fb3"><path d="M0 0C-13-14-11-34 0-46 11-34 13-14 0 0Z" transform="rotate(-27) scale(1.08)"/><path d="M0 0C-13-14-11-34 0-46 11-34 13-14 0 0Z" transform="rotate(27) scale(1.08)"/></g><path d="M0 0C-13-14-11-34 0-46 11-34 13-14 0 0Z" fill="#ffc1db" transform="scale(1.12)"/></symbol>
+  </svg>
 
-  <!-- ========== NAVBAR ========== -->
-  <header class="navbar" id="navbar" role="banner">
-    <div class="nav-brand">
-      <img src="assets/clglogo.png" alt="NMSSVN College logo" class="nav-logo-img" />
-      <span class="nav-title">CYBER NEXUS <span class="accent-cyan">'26</span></span>
-    </div>
-    <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
-      <span></span><span></span><span></span>
-    </button>
-    <nav id="nav-menu" role="navigation" aria-label="Main navigation">
-      <ul>
-        <li><a href="#home"         class="nav-link" data-section="home">Home</a></li>
-        <li><a href="#about"        class="nav-link" data-section="about">About</a></li>
-        <li><a href="#events"       class="nav-link" data-section="events">Events</a></li>
-        <li><a href="#prizes"       class="nav-link" data-section="prizes">Prizes</a></li>
-        <li><a href="#instructions" class="nav-link" data-section="instructions">Instructions</a></li>
-        <li><a href="#contact"      class="nav-link" data-section="contact">Contact</a></li>
-        <li><a href="#register"     class="nav-link nav-cta" data-section="register">Register</a></li>
-      </ul>
+  <a class="skip" href="#events">Skip to events</a>
+
+  <header class="nav">
+    <a class="brand" href="#home">
+      <img src="assets/college-crest.webp" alt="NMSSVN College crest" width="48" height="43">
+      <span>Cyber Nexus '26</span>
+    </a>
+    <button id="menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+    <nav id="menu" aria-label="Main">
+      <a href="#events">Events</a>
+      <a href="#prizes">Prizes</a>
+      <a href="#instructions">Instructions</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#register" class="button">Register</a>
     </nav>
   </header>
 
   <main>
-
-    <!-- ========== HERO ========== -->
     <section id="home" class="hero" aria-labelledby="hero-title">
-      <div class="hero-overlay" aria-hidden="true"></div>
-      <div class="hero-content">
-        <div class="hero-logos reveal">
-          <img src="assets/clglogo.png"  alt="NMSSVN College logo" class="hero-logo-img" />
-          <div class="hero-logos-divider" aria-hidden="true"></div>
-          <img src="assets/cyber-nexus-logo-transparent_1.png" alt="Department of Cloud Computing and Cyber Security logo" class="hero-logo-img" />
-        </div>
-        <p class="college-name reveal">Nadar Mahajana Sangam S. Vellaichamy Nadar College</p>
-        <p class="college-sub reveal">Autonomous | NAAC 'A' Grade | ISO 9001:2015 | Affiliated to Madurai Kamaraj University</p>
-        <p class="dept-name reveal">Department of Cloud Computing &amp; Cyber Security</p>
-        <p class="presents reveal">— PRESENTS —</p>
-        <h1 class="glitch-title" id="hero-title" data-text="CYBER NEXUS '26">CYBER NEXUS '26</h1>
-        <p class="hero-subtitle reveal">State Level Inter Collegiate Meet</p>
+      <nav class="flags" aria-label="Events at a glance">
+        <svg class="string" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 200 100 0"/></svg>
+        <a href="#event-pixel-forge" class="flag" data-tone="blue" aria-label="Pixel Forge" title="Pixel Forge"><svg class="icon" aria-hidden="true"><use href="#i-pixel-forge"/></svg></a>
+        <a href="#event-debug-dash" class="flag" data-tone="yellow" aria-label="Debug Dash" title="Debug Dash"><svg class="icon" aria-hidden="true"><use href="#i-debug-dash"/></svg></a>
+        <a href="#event-gaming-knight" class="flag" data-tone="pink" aria-label="Gaming Knight" title="Gaming Knight"><svg class="icon" aria-hidden="true"><use href="#i-gaming-knight"/></svg></a>
+        <a href="#event-your-stage" class="flag" data-tone="sky" aria-label="Your Stage, Your Rules" title="Your Stage, Your Rules"><svg class="icon" aria-hidden="true"><use href="#i-your-stage"/></svg></a>
+        <a href="#event-papershere" class="flag" data-tone="yellow" aria-label="Papershere" title="Papershere"><svg class="icon" aria-hidden="true"><use href="#i-papershere"/></svg></a>
+        <a href="#event-brainwave" class="flag" data-tone="pink" aria-label="Brainwave Quiz" title="Brainwave Quiz"><svg class="icon" aria-hidden="true"><use href="#i-brainwave"/></svg></a>
+        <a href="#event-web-wizard" class="flag" data-tone="blue" aria-label="Web Wizard" title="Web Wizard"><svg class="icon" aria-hidden="true"><use href="#i-web-wizard"/></svg></a>
+        <a href="#event-ad-mad" class="flag" data-tone="sky" aria-label="AD MAD" title="AD MAD"><svg class="icon" aria-hidden="true"><use href="#i-ad-mad"/></svg></a>
+      </nav>
 
-        <div class="hero-meta reveal">
-          <div class="hero-meta-item">
-            <span class="meta-icon" aria-hidden="true">&#128197;</span>
-            <span><strong>30<sup>th</sup> September 2026</strong></span>
-          </div>
-          <div class="hero-meta-item">
-            <span class="meta-icon" aria-hidden="true">&#128336;</span>
-            <span><strong>8:30 AM onwards</strong></span>
-          </div>
-          <div class="hero-meta-item">
-            <span class="meta-icon" aria-hidden="true">&#127979;</span>
-            <span><strong>NMSSVN College Campus, Nagamalai, Madurai</strong></span>
-          </div>
-          <div class="hero-meta-item">
-            <span class="meta-icon" aria-hidden="true">&#128179;</span>
-            <span><strong>Registration Fee: &#8377;150 / Participant</strong></span>
-          </div>
+      <div class="hero-copy">
+        <p class="college">Nadar Mahajana Sangam S. Vellaichamy Nadar College</p>
+        <p class="dept">Department of Cloud Computing &amp; Cyber Security presents</p>
+        <h1 id="hero-title">Cyber Nexus <span>'26</span></h1>
+        <p class="subtitle">State Level Inter Collegiate Meet</p>
+        <div class="actions">
+          <a class="button big" href="#register">Register now</a>
+          <a class="button big ghost" href="#events">See the 8 events</a>
         </div>
-
-        <!-- Countdown Timer -->
-        <div class="countdown-wrapper reveal" aria-label="Countdown to event">
-          <div class="countdown-block">
-            <span class="countdown-num" id="cd-days">00</span>
-            <span class="countdown-label">Days</span>
-          </div>
-          <div class="countdown-sep" aria-hidden="true">:</div>
-          <div class="countdown-block">
-            <span class="countdown-num" id="cd-hours">00</span>
-            <span class="countdown-label">Hours</span>
-          </div>
-          <div class="countdown-sep" aria-hidden="true">:</div>
-          <div class="countdown-block">
-            <span class="countdown-num" id="cd-minutes">00</span>
-            <span class="countdown-label">Minutes</span>
-          </div>
-          <div class="countdown-sep" aria-hidden="true">:</div>
-          <div class="countdown-block">
-            <span class="countdown-num" id="cd-seconds">00</span>
-            <span class="countdown-label">Seconds</span>
-          </div>
-        </div>
-
-        <a href="#register" class="btn-primary reveal" aria-label="Register for Cyber Nexus 26">
-          <span class="btn-glow"></span>
-          Register Now
-        </a>
       </div>
 
-      <div class="hero-scroll-hint" aria-hidden="true">
-        <span>&#8595;</span> Scroll to explore
+      <!-- The college crest's own scene: lamp, hills and lotus pond -->
+      <div class="scene" aria-hidden="true">
+        <svg class="land" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <linearGradient id="g-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98d4e"/><stop offset="1" stop-color="#a85f2f"/></linearGradient>
+            <linearGradient id="g-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcf7"/><stop offset="1" stop-color="#1c6fc9"/></linearGradient>
+            <radialGradient id="g-glow"><stop offset="0" stop-color="#fff2b3" stop-opacity=".95"/><stop offset="1" stop-color="#fff2b3" stop-opacity="0"/></radialGradient>
+          </defs>
+          <path d="M0 230C120 190 210 130 330 150S560 240 690 190 900 110 1040 160 1290 210 1400 140 1540 150 1600 170V420H0Z" fill="#7dbdf0"/>
+          <ellipse cx="800" cy="140" rx="270" ry="125" fill="url(#g-glow)"/>
+          <g class="hill-left"><path d="M-20 320C120 300 250 215 350 135 390 103 425 100 462 130 560 210 660 290 830 320Z" fill="url(#g-hill)"/>
+          <path d="M-20 320C120 300 250 215 350 135 376 114 398 106 420 108 400 170 440 200 410 240 390 270 430 300 420 320Z" fill="#7f4524" opacity=".62"/></g>
+          <g class="hill-right"><path d="M770 320C940 290 1040 210 1130 122 1170 88 1210 86 1250 120 1350 210 1470 290 1620 312V320Z" fill="url(#g-hill)"/>
+          <path d="M770 320C940 290 1040 210 1130 122 1155 101 1180 92 1204 94 1180 150 1226 190 1194 236 1176 268 1214 296 1204 320Z" fill="#7f4524" opacity=".62"/></g>
+          <path d="M0 304C200 286 380 314 600 304S1000 292 1200 304 1480 294 1600 300V340H0Z" fill="#0f7a52"/>
+          <path d="M0 322H1600V420H0Z" fill="url(#g-water)"/>
+          <g fill="#fff" opacity=".55"><path d="M90 352h170l-20 4H110zM420 384h210l-26 4H446zM980 350h150l-18 4H998zM1240 390h230l-26 4H1266zM690 344h220l-30 5H720zM720 366h160l-24 5H744z"/></g>
+          <use href="#lotus" x="300" y="326" width="130" height="72"/><use href="#lotus" x="530" y="346" width="100" height="55"/>
+          <use href="#lotus" x="1000" y="340" width="120" height="66"/><use href="#lotus" x="1190" y="326" width="92" height="51"/>
+          <use href="#lotus" x="90" y="350" width="106" height="58"/><use href="#lotus" x="1400" y="344" width="120" height="66"/>
+        </svg>
+        <svg class="lamp" viewBox="0 0 240 400">
+          <defs><linearGradient id="g-gold"><stop offset="0" stop-color="#a8690a"/><stop offset=".45" stop-color="#f5bf1d"/><stop offset=".75" stop-color="#ffe98a"/><stop offset="1" stop-color="#d99a10"/></linearGradient></defs>
+          <ellipse cx="120" cy="386" rx="92" ry="11" fill="#0d4c8e" opacity=".5"/>
+          <g fill="url(#g-gold)">
+            <path d="M120 22c7 12 12 17 7 28 8 5 8 13 2 18l5 44h-28l5-44c-6-5-6-13 2-18-5-11 0-16 7-28z"/>
+            <path d="M30 108c30 10 150 10 180 0 0 26-34 48-74 50h-32c-40-2-74-24-74-50z"/>
+            <path d="M104 156h32l-6 22c14 5 14 17 2 22l-3 62c16 6 16 20 3 26l3 26h-30l3-26c-13-6-13-20 3-26l-3-62c-12-5-12-17 2-22z"/>
+            <path d="M96 312h48c4 18 24 30 46 38v14H50v-14c22-8 42-20 46-38z"/><path d="M40 362h160l8 20H32z"/>
+          </g>
+          <ellipse cx="120" cy="108" rx="90" ry="9" fill="#8f5706"/>
+          <path d="M50 350h140M104 200h32M102 262h36" stroke="#8f5706" stroke-width="2.5" fill="none"/>
+          <g class="flames"><g transform="translate(38 108) scale(1.15)"><path d="M0 0C-11-6-9-19 0-34 9-19 11-6 0 0Z" fill="#ff8a1f"/><path d="M0-2C-6-6-5-13 0-22 5-13 6-6 0-2Z" fill="#fff3b0"/></g><g transform="translate(78 113) scale(1.3)"><path d="M0 0C-11-6-9-19 0-34 9-19 11-6 0 0Z" fill="#ff8a1f"/><path d="M0-2C-6-6-5-13 0-22 5-13 6-6 0-2Z" fill="#fff3b0"/></g><g transform="translate(162 113) scale(1.3)"><path d="M0 0C-11-6-9-19 0-34 9-19 11-6 0 0Z" fill="#ff8a1f"/><path d="M0-2C-6-6-5-13 0-22 5-13 6-6 0-2Z" fill="#fff3b0"/></g><g transform="translate(202 108) scale(1.15)"><path d="M0 0C-11-6-9-19 0-34 9-19 11-6 0 0Z" fill="#ff8a1f"/><path d="M0-2C-6-6-5-13 0-22 5-13 6-6 0-2Z" fill="#fff3b0"/></g></g>
+        </svg>
       </div>
     </section>
 
-    <!-- ========== ABOUT ========== -->
-    <section id="about" class="section" aria-labelledby="about-heading">
-      <div class="container">
-        <h2 class="section-title reveal" id="about-heading">
-          <span class="accent-cyan">//</span> ABOUT
-        </h2>
-        <div class="about-grid">
-          <div class="about-card reveal card-glow">
-            <div class="about-card-icon" aria-hidden="true">&#127979;</div>
-            <h3>NMSSVN College</h3>
-            <p>
-              Nadar Mahajana Sangam S. Vellaichamy Nadar College, Nagamalai, Madurai, is a reputed autonomous institution
-              affiliated to Madurai Kamaraj University. Accredited with <strong>NAAC 'A' Grade</strong> and certified under
-              <strong>ISO 9001:2015</strong>, the institution is known for academic excellence, state-of-the-art infrastructure,
-              and a learner-centric environment that nurtures innovation, discipline, and holistic development across disciplines.
-            </p>
+    <section class="facts" aria-label="Date, venue and fee">
+      <div class="wrap">
+        <p class="date"><strong>30<sup>th</sup> September 2026</strong> 8:30 AM onwards</p>
+        <p><strong>NMSSVN College Campus</strong> <a href="https://www.google.com/maps/search/?api=1&amp;query=NMSSVN+College+Nagamalai+Madurai" target="_blank" rel="noopener">Nagamalai, Madurai</a></p>
+        <p><strong>&#8377;150</strong> per participant</p>
+        <div class="when">
+          <div id="countdown" role="timer" aria-label="Time until the meet">
+            <span><b id="cd-days">00</b> days</span><span><b id="cd-hours">00</b> hours</span><span><b id="cd-minutes">00</b> min</span><span><b id="cd-seconds">00</b> sec</span>
           </div>
-          <div class="about-card reveal card-glow" style="animation-delay:0.15s">
-            <div class="about-card-icon">
-              <img src="assets/cyber-nexus-logo-transparent_1.png" alt="Department of Cloud Computing and Cyber Security logo" class="about-dept-logo" />
-            </div>
-            <h3>Department of Cloud Computing &amp; Cyber Security</h3>
-            <p>
-              The department is dedicated to shaping the next generation of technology professionals. With a curriculum encompassing
-              <strong>Cloud Computing, Network Security, Cryptography, Ethical Hacking,</strong> and <strong>Secure System Design</strong>,
-              students are equipped with both theoretical foundations and hands-on expertise. Graduates pursue careers as
-              <em>Cloud Engineers, Cyber Security Analysts, Security Consultants,</em> and more — ready to defend and drive
-              the digital world.
-            </p>
-          </div>
+          <p id="status" hidden></p>
         </div>
       </div>
     </section>
 
-    <!-- ========== CHIEF GUEST ========== -->
-    <section id="chief-guest" class="section section-alt" aria-labelledby="cg-heading">
-      <div class="container">
-        <h2 class="section-title reveal" id="cg-heading">
-          <span class="accent-magenta">//</span> CHIEF GUEST
-        </h2>
-        <div class="cg-card reveal card-glow">
-          <div class="cg-avatar" aria-hidden="true">
-            <span class="cg-initials">MS</span>
-          </div>
-          <div class="cg-info">
-            <h3 class="cg-name">Dr. M. Sumathi</h3>
-            <p class="cg-qual">M.Sc., Ph.D.</p>
-            <p class="cg-role">Principal</p>
-            <p class="cg-institution">Government Arts and Science College, Srivilliputhur</p>
-          </div>
+    <section id="events" class="band">
+      <div class="wrap">
+        <div class="head">
+          <h2>Pick your event</h2>
+          <p>All events run simultaneously, so each participant can enter only one. Tap an event for its full details and rules.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- ========== EVENTS ========== -->
-    <section id="events" class="section" aria-labelledby="events-heading">
-      <div class="container">
-        <h2 class="section-title reveal" id="events-heading">
-          <span class="accent-green">//</span> EVENTS
-        </h2>
-        <p class="section-desc reveal">Click any event card to view full details &amp; rules.</p>
-
-        <div class="events-grid" role="list">
-
-          <!-- Event 1: Pixel Forge -->
-          <article class="event-card reveal" role="listitem" tabindex="0"
-            aria-haspopup="dialog" aria-label="Pixel Forge event — click for details"
-            data-event="pixel-forge">
-            <div class="event-hex" aria-hidden="true">
-              <span class="event-icon">&#127912;</span>
-            </div>
-            <h3 class="event-name">Pixel Forge</h3>
-            <p class="event-tag">Design &amp; Creative</p>
-          </article>
-
-          <!-- Event 2: Debug Dash -->
-          <article class="event-card reveal" role="listitem" tabindex="0"
-            aria-haspopup="dialog" aria-label="Debug Dash event — click for details"
-            data-event="debug-dash">
-            <div class="event-hex" aria-hidden="true">
-              <span class="event-icon">&#128027;</span>
-            </div>
-            <h3 class="event-name">Debug Dash</h3>
-            <p class="event-tag">Debugging in C++</p>
-          </article>
-
-          <!-- Event 3: Gaming Knight -->
-          <article class="event-card reveal" role="listitem" tabindex="0"
-            aria-haspopup="dialog" aria-label="Gaming Knight event — click for details"
-            data-event="gaming-knight">
-            <div class="event-hex" aria-hidden="true">
-              <span class="event-icon">&#9822;</span>
-            </div>
-            <h3 class="event-name">Gaming Knight</h3>
-            <p class="event-tag">Free Fire</p>
-          </article>
-
-          <!-- Event 4: Your Stage Your Rules -->
-          <article class="event-card reveal" role="listitem" tabindex="0"
-            aria-haspopup="dialog" aria-label="Your Stage Your Rules event — click for details"
-            data-event="your-stage">
-            <div class="event-hex" aria-hidden="true">
-              <span class="event-icon">&#127981;</span>
-            </div>
-            <h3 class="event-name">Your Stage, Your Rules</h3>
-            <p class="event-tag">As You Like It</p>
-          </article>
-
-          <!-- Event 5: Papershere -->
-          <article class="event-card reveal" role="listitem" tabindex="0"
-            aria-haspopup="dialog" aria-label="Papershere Paper Presentation event — click for details"
-            data-event="papershere">
-            <div class="event-hex" aria-hidden="true">
-              <span class="event-icon">&#128196;</span>
-            </div>
-            <h3 class="event-name">Papershere</h3>
-            <p class="event-tag">Paper Presentation</p>
-          </article>
-
-          <!-- Event 6: Brainwave Quiz -->
-          <article class="event-card reveal" role="listitem" tabindex="0"
-            aria-haspopup="dialog" aria-label="Brainwave Quiz event — click for details"
-            data-event="brainwave">
-            <div class="event-hex" aria-hidden="true">
-              <span class="event-icon">&#129504;</span>
-            </div>
-            <h3 class="event-name">Brainwave Quiz</h3>
-            <p class="event-tag">Brain Blast – Technical Quiz</p>
-          </article>
-
-          <!-- Event 7: Web Wizard -->
-          <article class="event-card reveal" role="listitem" tabindex="0"
-            aria-haspopup="dialog" aria-label="Web Wizard event — click for details"
-            data-event="web-wizard">
-            <div class="event-hex" aria-hidden="true">
-              <span class="event-icon">&#129497;</span>
-            </div>
-            <h3 class="event-name">Web Wizard</h3>
-            <p class="event-tag">Web Designing</p>
-          </article>
-
-          <!-- Event 8: AD MAD -->
-          <article class="event-card reveal" role="listitem" tabindex="0"
-            aria-haspopup="dialog" aria-label="AD MAD Digital Marketing event — click for details"
-            data-event="ad-mad">
-            <div class="event-hex" aria-hidden="true">
-              <span class="event-icon">&#128226;</span>
-            </div>
-            <h3 class="event-name">AD MAD</h3>
-            <p class="event-tag">Digital Marketing</p>
-          </article>
-
-        </div><!-- /events-grid -->
-      </div>
-    </section>
-
-    <!-- ========== PRIZES ========== -->
-    <section id="prizes" class="section section-alt" aria-labelledby="prizes-heading">
-      <div class="container">
-        <h2 class="section-title reveal" id="prizes-heading">
-          <span class="accent-gold">//</span> CHAMPION'S PODIUM
-        </h2>
-        <p class="section-desc reveal">Prizes await the best of the best.</p>
-
-        <div class="prizes-grid">
-          <div class="prize-card prize-silver reveal">
-            <div class="prize-rank" aria-hidden="true">&#129352;</div>
-            <div class="prize-label">2<sup>nd</sup> Prize</div>
-            <div class="prize-amount">&#8377;2,000</div>
-          </div>
-          <div class="prize-card prize-gold reveal" style="animation-delay:0.1s">
-            <div class="prize-rank" aria-hidden="true">&#127942;</div>
-            <div class="prize-label">1<sup>st</sup> Prize</div>
-            <div class="prize-amount">&#8377;4,000</div>
-          </div>
-          <div class="prize-card prize-bronze reveal" style="animation-delay:0.2s">
-            <div class="prize-rank" aria-hidden="true">&#129353;</div>
-            <div class="prize-label">3<sup>rd</sup> Prize</div>
-            <div class="prize-amount">&#8377;1,000</div>
-          </div>
-        </div>
-
-        <div class="special-prize reveal">
-          <div class="special-prize-inner card-glow">
-            <span class="special-icon" aria-hidden="true">&#127918;</span>
-            <div>
-              <h3>Special Prize — Gaming Knight</h3>
-              <p class="prize-amount accent-cyan">&#8377;2,000 <span class="prize-sublabel">First Prize</span></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== INSTRUCTIONS ========== -->
-    <section id="instructions" class="section" aria-labelledby="instr-heading">
-      <div class="container">
-        <h2 class="section-title reveal" id="instr-heading">
-          <span class="accent-cyan">//</span> GENERAL INSTRUCTIONS
-        </h2>
-        <ul class="instructions-list" role="list">
-          <li class="instr-item reveal"><span class="instr-check" aria-hidden="true">✦</span>Only <strong>undergraduate students</strong> are eligible to participate.</li>
-          <li class="instr-item reveal"><span class="instr-check" aria-hidden="true">✦</span>Carry your <strong>college ID card</strong> or a <strong>bonafide certificate</strong> (any one).</li>
-          <li class="instr-item reveal"><span class="instr-check" aria-hidden="true">✦</span>Each participant is allowed in <strong>only one event</strong> (all events run simultaneously).</li>
-          <li class="instr-item reveal"><span class="instr-check" aria-hidden="true">✦</span>Registration fee is <strong>&#8377;150 per participant</strong>.</li>
-          <li class="instr-item reveal"><span class="instr-check" aria-hidden="true">✦</span>Report by <strong>8:30 AM</strong> at the main auditorium.</li>
-          <li class="instr-item reveal"><span class="instr-check" aria-hidden="true">✦</span><strong>Participation certificates</strong> will be provided to all participants.</li>
-          <li class="instr-item reveal"><span class="instr-check" aria-hidden="true">✦</span>Participants must bring their own <strong>costumes/accessories</strong> as required.</li>
-          <li class="instr-item reveal"><span class="instr-check" aria-hidden="true">✦</span><strong>Punctuality</strong> is highly appreciated.</li>
-          <li class="instr-item reveal"><span class="instr-check" aria-hidden="true">✦</span><strong>Lunch</strong> will be provided to students and <strong>one accompanying staff member</strong>.</li>
-          <li class="instr-item reveal"><span class="instr-check" aria-hidden="true">✦</span>All participants must be accompanied by a <strong>staff coordinator</strong> from their respective college.</li>
-          <li class="instr-item reveal"><span class="instr-check" aria-hidden="true">✦</span>Follow proper <strong>dress code</strong> throughout the event.</li>
-          <li class="instr-item reveal"><span class="instr-check" aria-hidden="true">✦</span>Vulgarity in any form (lyrics, content, performance) will lead to <strong>immediate disqualification</strong>.</li>
-          <li class="instr-item reveal"><span class="instr-check" aria-hidden="true">✦</span><strong>No TA/DA</strong> claims will be entertained.</li>
-          <li class="instr-item reveal"><span class="instr-check" aria-hidden="true">✦</span>The <strong>judges' decision is final</strong>. Any violation of rules will result in disqualification.</li>
+        <ul class="tiles">
+        <li><a href="#event-pixel-forge" class="tile" data-tone="blue">
+          <svg class="icon" aria-hidden="true"><use href="#i-pixel-forge"/></svg>
+          <h3>Pixel Forge</h3>
+          <p>Design &amp; Creative</p>
+          <span class="tile-foot">Rules</span>
+        </a></li>
+        <li><a href="#event-debug-dash" class="tile" data-tone="yellow">
+          <svg class="icon" aria-hidden="true"><use href="#i-debug-dash"/></svg>
+          <h3>Debug Dash</h3>
+          <p>Debugging in C++</p>
+          <span class="tile-foot">Rules</span>
+        </a></li>
+        <li><a href="#event-gaming-knight" class="tile" data-tone="pink">
+          <svg class="icon" aria-hidden="true"><use href="#i-gaming-knight"/></svg>
+          <h3>Gaming Knight</h3>
+          <p>Free Fire</p>
+          <span class="tile-foot">Team of 4 · Rules</span>
+        </a></li>
+        <li><a href="#event-your-stage" class="tile" data-tone="sky">
+          <svg class="icon" aria-hidden="true"><use href="#i-your-stage"/></svg>
+          <h3>Your Stage, Your Rules</h3>
+          <p>As You Like It</p>
+          <span class="tile-foot">Team of 6 · Rules</span>
+        </a></li>
+        <li><a href="#event-papershere" class="tile" data-tone="pink">
+          <svg class="icon" aria-hidden="true"><use href="#i-papershere"/></svg>
+          <h3>Papershere</h3>
+          <p>Paper Presentation</p>
+          <span class="tile-foot">Team of 1–2 · Rules</span>
+        </a></li>
+        <li><a href="#event-brainwave" class="tile" data-tone="sky">
+          <svg class="icon" aria-hidden="true"><use href="#i-brainwave"/></svg>
+          <h3>Brainwave Quiz</h3>
+          <p>Brain Blast – Technical Quiz</p>
+          <span class="tile-foot">Rules</span>
+        </a></li>
+        <li><a href="#event-web-wizard" class="tile" data-tone="blue">
+          <svg class="icon" aria-hidden="true"><use href="#i-web-wizard"/></svg>
+          <h3>Web Wizard</h3>
+          <p>Web Designing</p>
+          <span class="tile-foot">Individual · Rules</span>
+        </a></li>
+        <li><a href="#event-ad-mad" class="tile" data-tone="yellow">
+          <svg class="icon" aria-hidden="true"><use href="#i-ad-mad"/></svg>
+          <h3>AD MAD</h3>
+          <p>Digital Marketing</p>
+          <span class="tile-foot">Team of 4 · Rules</span>
+        </a></li>
         </ul>
       </div>
     </section>
 
-    <!-- ========== CONTACT ========== -->
-    <section id="contact" class="section section-alt" aria-labelledby="contact-heading">
-      <div class="container">
-        <h2 class="section-title reveal" id="contact-heading">
-          <span class="accent-magenta">//</span> ORGANIZING TEAM
-        </h2>
-        <div class="contact-cards">
-          <div class="contact-card reveal card-glow">
-            <div class="contact-role">Organizing Secretary</div>
-            <div class="contact-name">Mr. T. Ram Baskar</div>
-          </div>
-          <div class="contact-card reveal card-glow" style="animation-delay:0.1s">
-            <div class="contact-role">Convener</div>
-            <div class="contact-name">Ms. K. Suganya</div>
-            <a href="tel:+918754971890" class="contact-phone" aria-label="Call Ms. K. Suganya">
-              <span aria-hidden="true">&#128222;</span> 8754971890
-            </a>
-          </div>
-          <div class="contact-card reveal card-glow" style="animation-delay:0.2s">
-            <div class="contact-role">Co-Convener</div>
-            <div class="contact-name">Mrs. A. Gomathi</div>
-            <a href="tel:+917868098367" class="contact-phone" aria-label="Call Mrs. A. Gomathi">
-              <span aria-hidden="true">&#128222;</span> 7868098367
-            </a>
-          </div>
+    <section id="prizes" class="band">
+      <div class="wrap">
+        <div class="head">
+          <h2>Champion's podium</h2>
+          <p>Prizes await the best of the best.</p>
         </div>
+        <ol class="podium">
+          <li class="first"><strong>&#8377;4,000</strong><span>1<sup>st</sup> Prize</span></li>
+          <li class="second"><strong>&#8377;2,000</strong><span>2<sup>nd</sup> Prize</span></li>
+          <li class="third"><strong>&#8377;1,000</strong><span>3<sup>rd</sup> Prize</span></li>
+        </ol>
+        <a class="special" href="#event-gaming-knight">
+          <svg class="icon" aria-hidden="true"><use href="#i-gaming-knight"/></svg>
+          <span><b>Special Prize: Gaming Knight</b> First Prize</span>
+          <strong>&#8377;2,000</strong>
+        </a>
+      </div>
+    </section>
 
-        <div class="faculty-credits reveal">
-          <h3 class="credits-heading">Under the Guidance of</h3>
-          <div class="credits-list">
-            <span>Principal</span>
-            <span>Vice Principal</span>
-            <span>Director – SF</span>
-            <span>President</span>
-            <span>Vice-President</span>
-            <span>Secretary &amp; Correspondent</span>
-            <span>Joint Secretary</span>
-            <span>Treasurer</span>
-            <span>Academic Chief</span>
-          </div>
+    <section id="instructions" class="band">
+      <div class="wrap">
+        <div class="head"><h2>General instructions</h2></div>
+        <div class="rules">
+        <section>
+          <h3>Who can take part</h3>
+          <ul>
+            <li>Only <strong>undergraduate students</strong> are eligible to participate.</li>
+            <li>Each participant is allowed in <strong>only one event</strong> (all events run simultaneously).</li>
+            <li>All participants must be accompanied by a <strong>staff coordinator</strong> from their respective college.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>What to bring</h3>
+          <ul>
+            <li>Carry your <strong>college ID card</strong> or a <strong>bonafide certificate</strong> (any one).</li>
+            <li>Participants must bring their own <strong>costumes/accessories</strong> as required.</li>
+            <li>Registration fee is <strong>&#8377;150 per participant</strong>.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>On the day</h3>
+          <ul>
+            <li>Report by <strong>8:30 AM</strong> at the main auditorium.</li>
+            <li><strong>Punctuality</strong> is highly appreciated.</li>
+            <li>Follow proper <strong>dress code</strong> throughout the event.</li>
+            <li><strong>Lunch</strong> will be provided to students and <strong>one accompanying staff member</strong>.</li>
+            <li><strong>Participation certificates</strong> will be provided to all participants.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Good to know</h3>
+          <ul>
+            <li>Vulgarity in any form (lyrics, content, performance) will lead to <strong>immediate disqualification</strong>.</li>
+            <li>The <strong>judges' decision is final</strong>. Any violation of rules will result in disqualification.</li>
+            <li><strong>No TA/DA</strong> claims will be entertained.</li>
+          </ul>
+        </section>
         </div>
       </div>
     </section>
 
-    <!-- ========== REGISTER ========== -->
-    <section id="register" class="section" aria-labelledby="register-heading">
-      <div class="container">
-        <h2 class="section-title reveal" id="register-heading">
-          <span class="accent-green">//</span> REGISTER
-        </h2>
-        <div class="register-box reveal card-glow">
-          <p class="register-desc">
-            Secure your spot at CYBER NEXUS '26! Fill in the registration form before the deadline.
-          </p>
-          <div class="register-deadline">
-            <span class="deadline-icon" aria-hidden="true">&#9888;</span>
-            <span>Last Date for Online Registration: <strong>28<sup>th</sup> September 2026</strong></span>
+    <section id="about" class="band">
+      <div class="wrap">
+        <div class="head"><h2>Your hosts</h2></div>
+        <article class="host">
+          <div class="plate"><img src="assets/college-logo.webp" alt="NMS SVN College (Autonomous), since 1965" width="502" height="497" loading="lazy"></div>
+          <div>
+            <h3>NMSSVN College</h3>
+            <p>Nadar Mahajana Sangam S. Vellaichamy Nadar College, Nagamalai, Madurai, is a reputed autonomous institution affiliated to Madurai Kamaraj University. Accredited with <strong>NAAC 'A' Grade</strong> and certified under <strong>ISO 9001:2015</strong>, the institution is known for academic excellence, state-of-the-art infrastructure, and a learner-centric environment that nurtures innovation, discipline, and holistic development across disciplines.</p>
           </div>
-          <div class="register-actions">
-            <a href="#register-link"
-               id="register-form-link"
-               class="btn-primary btn-large"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Open registration Google Form in a new tab">
-              <span class="btn-glow"></span>
-              &#128279; Open Registration Form
-            </a>
+        </article>
+        <article class="host">
+          <div class="plate dark"><img src="assets/dept-emblem.webp" alt="Cyber Nexus emblem of the Department of Cloud Computing and Cyber Security" width="560" height="525" loading="lazy"></div>
+          <div>
+            <h3>Department of Cloud Computing &amp; Cyber Security</h3>
+            <p>The department is dedicated to shaping the next generation of technology professionals. With a curriculum encompassing <strong>Cloud Computing, Network Security, Cryptography, Ethical Hacking,</strong> and <strong>Secure System Design</strong>, students are equipped with both theoretical foundations and hands-on expertise. Graduates pursue careers as <em>Cloud Engineers, Cyber Security Analysts, Security Consultants,</em> and more — ready to defend and drive the digital world.</p>
           </div>
-          <div class="qr-section">
-            <div class="qr-frame">
-              <img src="assets/qr.jpeg" alt="QR code — scan to open the registration form" class="qr-img" />
-              <p class="qr-label">Scan to Register</p>
-            </div>
-          </div>
-          <p class="register-fee">
-            <span class="accent-cyan">&#8377;150</span> registration fee per participant &bull;
-            Payable at venue / as instructed in form
-          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="chief-guest" class="guest" aria-labelledby="guest-title">
+      <div class="wrap">
+        <h2 id="guest-title">Chief guest</h2>
+        <div>
+          <p class="guest-name">Dr. M. Sumathi</p>
+          <p>M.Sc., Ph.D.</p>
+          <p><b>Principal</b>, Government Arts and Science College, Srivilliputhur</p>
         </div>
       </div>
     </section>
 
+    <section id="contact" class="band">
+      <div class="wrap">
+        <div class="head"><h2>Organizing team</h2></div>
+        <ul class="people">
+          <li><span>Organizing Secretary</span><b>Mr. T. Ram Baskar</b></li>
+          <li><span>Convener</span><b>Ms. K. Suganya</b><a class="button" href="tel:+918754971890" aria-label="Call Ms. K. Suganya on 8754971890">Call 8754971890</a></li>
+          <li><span>Co-Convener</span><b>Mrs. A. Gomathi</b><a class="button" href="tel:+917868098367" aria-label="Call Mrs. A. Gomathi on 7868098367">Call 7868098367</a></li>
+        </ul>
+        <div class="guidance">
+          <h3>Under the guidance of</h3>
+          <p>Principal, Vice Principal, Director – SF, President, Vice-President, Secretary &amp; Correspondent, Joint Secretary, Treasurer and Academic Chief</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="register" class="band">
+      <div class="wrap">
+        <div>
+          <h2>Secure your spot</h2>
+          <p id="lead" class="lead">Fill in the registration form before the deadline.</p>
+          <p id="deadline">Last date for online registration: 28<sup>th</sup> September 2026</p>
+          <a id="register-form-link" class="button big" href="https://forms.gle/77mwaNCsiNNCKCFNA" target="_blank" rel="noopener noreferrer">Open registration form</a>
+          <p><b>&#8377;150</b> registration fee per participant. Payable at venue / as instructed in form.</p>
+        </div>
+        <figure>
+          <img src="assets/qr.jpeg" alt="QR code that opens the registration form" width="1024" height="1024" loading="lazy">
+          <figcaption>Scan to register</figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
 
-  <!-- ========== FOOTER ========== -->
-  <footer class="footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <img src="assets/clglogo.png" alt="NMSSVN College logo" class="footer-logo-img" />
-          <p class="footer-title">CYBER NEXUS <span class="accent-cyan">'26</span></p>
-          <p class="footer-college">Nadar Mahajana Sangam S. Vellaichamy Nadar College</p>
-          <p class="footer-address">
-            <span aria-hidden="true">&#128205;</span>
-            Nagamalai, Madurai &ndash; 625 002, Tamil Nadu
-          </p>
-        </div>
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <h4 class="footer-nav-title">Quick Links</h4>
-          <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#events">Events</a></li>
-            <li><a href="#prizes">Prizes</a></li>
-            <li><a href="#instructions">Instructions</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="#register">Register</a></li>
-          </ul>
-        </nav>
-        <div class="footer-event">
-          <h4 class="footer-nav-title">Event Details</h4>
-          <p>&#128197; 30<sup>th</sup> September 2026</p>
-          <p>&#128336; 8:30 AM onwards</p>
-          <p>&#127979; NMSSVN College Campus</p>
-          <p>&#128179; Fee: &#8377;150 / participant</p>
-        </div>
+  <footer>
+    <div class="wrap">
+      <p class="tagline">Hack the future. Defend the present.</p>
+      <div>
+        <p><b>Nadar Mahajana Sangam S. Vellaichamy Nadar College</b></p>
+        <p>Autonomous | NAAC 'A' Grade | ISO 9001:2015 | Affiliated to Madurai Kamaraj University</p>
+        <p>Nagamalai, Madurai &ndash; 625 002, Tamil Nadu</p>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 Dept. of Cloud Computing &amp; Cyber Security, NMSSVN College, Madurai. All rights reserved.</p>
-        <p class="footer-tagline accent-cyan">// HACK THE FUTURE. DEFEND THE PRESENT. //</p>
-      </div>
+      <nav aria-label="Footer">
+        <a href="#home">Home</a><a href="#events">Events</a><a href="#prizes">Prizes</a><a href="#instructions">Instructions</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#register">Register</a>
+      </nav>
+      <p class="copyright">&copy; 2026 Dept. of Cloud Computing &amp; Cyber Security, NMSSVN College, Madurai. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- ========== EVENT MODAL ========== -->
-  <div id="event-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal-box">
-      <button class="modal-close" id="modal-close" aria-label="Close event details">&#10005;</button>
-      <div class="modal-header">
-        <span class="modal-icon" id="modal-icon" aria-hidden="true"></span>
-        <h2 class="modal-title" id="modal-title"></h2>
-        <p class="modal-tag" id="modal-tag"></p>
+  <div id="phone-bar"><span><b>30 September 2026</b> &#8377;150 per participant</span><a class="button" href="#register">Register</a></div>
+
+  <dialog id="event-dialog" aria-labelledby="dialog-title">
+    <div id="dialog-scroll">
+      <header>
+        <svg class="icon" aria-hidden="true"><use id="dialog-icon" href="#i-pixel-forge"/></svg>
+        <div><h2 id="dialog-title"></h2><p id="dialog-tag"></p></div>
+        <button id="dialog-close" type="button" aria-label="Close event details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      </header>
+      <div id="dialog-body"></div>
+      <div class="dialog-foot">
+        <a class="button" href="#register">Register</a>
+        <div><button type="button" id="dialog-previous"></button><button type="button" id="dialog-next"></button></div>
       </div>
-      <div class="modal-body" id="modal-body"></div>
     </div>
-  </div>
+  </dialog>
 
   <script src="script.js"></script>
 </body>
